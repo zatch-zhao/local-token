@@ -1,0 +1,15 @@
+{
+  "name": "codex-token-dashboard",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "refresh": "node scripts/collect-token-usage.mjs",
+    "dev": "npm run refresh && node scripts/serve.mjs",
+    "serve": "node scripts/serve.mjs",
+    "check": "node --check scripts/collect-token-usage.mjs && node --check scripts/serve.mjs && node --check public/app.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

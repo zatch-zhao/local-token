@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Codex Token 使用量</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Local Codex</p>
+          <h1>Token 使用量</h1>
+        </div>
+        <div class="meta">
+          <span id="generatedAt">读取中</span>
+          <span id="sourceStats"></span>
+        </div>
+      </header>
+
+      <section class="toolbar" aria-label="筛选">
+        <div class="control-group segmented" aria-label="时间粒度">
+          <button class="segment is-active" data-granularity="day" type="button">日</button>
+          <button class="segment" data-granularity="week" type="button">周</button>
+          <button class="segment" data-granularity="month" type="button">月</button>
+        </div>
+
+        <label class="field">
+          <span>维度</span>
+          <select id="groupBy">
+            <option value="project">项目</option>
+            <option value="conversation">对话</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>指标</span>
+          <select id="metric">
+            <option value="total_tokens">总 token</option>
+            <option value="input_tokens">输入 token</option>
+            <option value="cached_input_tokens">缓存输入</option>
+            <option value="output_tokens">输出 token</option>
+            <option value="reasoning_output_tokens">推理 token</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>范围</span>
+          <select id="range">
+            <option value="all">全部</option>
+            <option value="7">近 7 天</option>
+            <option value="30">近 30 天</option>
+            <option value="90">近 90 天</option>
+            <option value="365">近 1 年</option>
+          </select>
+        </label>
+
+        <label class="search">
+          <span>搜索</span>
+          <input id="query" type="search" placeholder="项目或对话" />
+        </label>
+      </section>
+
+      <section class="kpis" aria-label="总览">
+        <article class="kpi">
+          <span>总 token</span>
+          <strong id="kpiTotal">-</strong>
+        </article>
+        <article class="kpi">
+          <span>输入</span>
+          <strong id="kpiInput">-</strong>
+        </article>
+        <article class="kpi">
+          <span>输出</span>
+          <strong id="kpiOutput">-</strong>
+        </article>
+        <article class="kpi">
+          <span>项目 / 对话</span>
+          <strong id="kpiScope">-</strong>
+        </article>
+      </section>
+
+      <section class="layout">
+        <article class="surface chart-surface">
+          <div class="section-head">
+            <div>
+              <h2 id="chartTitle">时间趋势</h2>
+              <p id="chartSubtitle"></p>
+            </div>
+          </div>
+          <div id="chart" class="chart" role="img" aria-label="token 时间趋势图"></div>
+        </article>
+
+        <article class="surface">
+          <div class="section-head">
+            <div>
+              <h2 id="rankTitle">用量排行</h2>
+              <p id="rankSubtitle"></p>
+            </div>
+          </div>
+          <div id="breakdown" class="breakdown"></div>
+        </article>
+      </section>
+
+      <section class="surface table-surface">
+        <div class="section-head">
+          <div>
+            <h2>对话明细</h2>
+            <p id="tableSubtitle"></p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>对话</th>
+                <th>项目</th>
+                <th>总 token</th>
+                <th>输入</th>
+                <th>缓存</th>
+                <th>输出</th>
+                <th>推理</th>
+                <th>轮次</th>
+                <th>最后活动</th>
+              </tr>
+            </thead>
+            <tbody id="detailRows"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <div id="tooltip" class="tooltip" role="status"></div>
+    <script src="./app.js" type="module"></script>
+  </body>
+</html>
