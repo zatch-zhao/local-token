@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const publicDir = path.resolve(__dirname, "../public");
-const preferredPort = Number(process.env.PORT || 5173);
+const preferredPort = Number(process.env.PORT || 7777);
 let activePort = preferredPort;
 
 const mimeTypes = {

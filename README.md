@@ -13,7 +13,7 @@
 npm run dev
 ```
 
-默认地址是 `http://localhost:5173`。如需指定端口：
+默认地址是 `http://127.0.0.1:7777`。如需指定端口：
 
 ```bash
 PORT=5188 npm run dev
